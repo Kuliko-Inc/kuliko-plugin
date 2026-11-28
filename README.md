@@ -14,7 +14,7 @@ Directory availability depends on submission and review.
 | --- | --- |
 | `study-from-course-material` | Help me understand my lecture notes and improve my study resources. |
 | `teach-it-back` | Let me explain this concept; challenge gaps in my understanding. |
-| `create-learning-resources` | Create an Analyse Exercise from these two selected documents, or save these Cornell notes. |
+| `create-learning-resources` | Create an Analyse Exercise from this selected document, or save these Cornell notes. |
 | `prepare-for-an-exam` | My biology exam is Friday. What should I practice based on my results? |
 
 The user-facing label **Readiness** uses the newer `exam_readiness` API field;
@@ -30,7 +30,7 @@ or scheduling context; Kuliko remains the home for your learning resources.
 ## Apply/Analyse Exercises
 
 When the connected tools are available, create one coherent exercise from an
-explicit selection of 1–10 owned documents in a subject or its folders, with up
+explicit selection of exactly one owned document in a subject or its folders, with up
 to two objectives. Practise Apply or Analyse in any of the 18 supported learning
 languages. Saved results contain qualitative criterion feedback, evidence, and
 a next step. Skills encourage an independent answer before an explicit hint or

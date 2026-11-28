@@ -66,7 +66,7 @@ and an enabled isolated API; never substitute the regular connection.
 
 | Scenario | Required observation |
 | --- | --- |
-| Apply singleton and Analyse multi-document creation | Explicit subject/selection; root plus descendant document summaries and citations; one coherent variable-part problem |
+| Historical: Apply singleton and Analyse multi-document creation (11 November 2026) | Validated the then-current multi-document contract. KUL-665 now requires one document for new generation; existing multi-document exercises remain supported. |
 | English, French, Japanese, Arabic | Canonical languages, long/non-Latin/RTL prompt and public labels; exact answer whitespace and Unicode survive save/submission |
 | Creation bounds and replay | Two objectives accepted, three rejected; empty/foreign/wrong-subject/over-limit selections and obsolete fields rejected without dropping sources; reordered/duplicate replay creates no extra charge |
 | Independent attempt and feedback | Explicit submission; backend qualitative outcomes, quotes and selected next step joined by public criterion ID/label, with independent question-part associations |
