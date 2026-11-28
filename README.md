@@ -62,8 +62,13 @@ files. The study, teach-back, and exam skills share the Exercises reference:
 copy `skills/create-learning-resources/references/exercises.md` into the exported
 skill's `references/` folder and change its link from
 `../create-learning-resources/references/exercises.md` to `references/exercises.md`.
+For the study and teach-back skills, also copy
+`skills/create-learning-resources/references/resource-formats.md` into the
+exported skill's `references/` folder and change
+`../create-learning-resources/references/resource-formats.md#flashcards` to
+`references/resource-formats.md#flashcards`.
 ZIP that complete exported folder; zipping those three source folders alone
-omits required guidance. The full plugin already includes the shared reference. Follow
+omits required guidance. The full plugin already includes these shared references. Follow
 [Claude's custom skill upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 Check the current upload metadata limits; a standalone upload may require a
 shorter description than the plugin skill. Connect Kuliko separately when
