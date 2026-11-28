@@ -14,9 +14,10 @@ or altered.
 - API: `be0711f996e456c7614f2cd25530589359f8125c`.
   Evidence: `src/api_types/exercises.rs`, `src/libs/exercises/generation.rs`,
   `src/libs/exercises/language.rs`, and `docs/exercises/api-contract.md`.
-  New generation permits 1–10 unique documents including descendant folders,
-  not the issue's older 20-document/root-only contract. The internal allowance
-  for older persisted contexts does not raise the new-request limit.
+  That historical contract allowed multiple documents and descendant folders.
+  KUL-665 now requires exactly one document for new generation, including
+  descendant folders. The internal allowance for older persisted contexts does
+  not raise the new-request limit.
 
 Package version is 0.3.0 across all three manifests. MCP endpoints, plugin
 identity, and default prompts are unchanged. The package adds no local grader,

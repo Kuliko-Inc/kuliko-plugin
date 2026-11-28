@@ -14,7 +14,7 @@ the host may prefix the tool names below with its Kuliko namespace.
 For application or analysis practice, read [Exercises](references/exercises.md)
 and follow its creation and practice workflow. Discover/reuse with
 `list_exercises`; create with `generate_exercise` using an explicit subject and
-1–10 selected owned documents, including descendant folders, and at most two
+exactly one selected owned document, including descendant folders, and at most two
 objectives. Preserve all 18 canonical languages and optional backend skill
 targets. Exercises have qualitative backend assessment, exact free-form answers,
 and explicit reveals; they are not a generic resource-generation type or an
