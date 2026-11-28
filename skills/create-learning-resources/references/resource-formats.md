@@ -13,7 +13,9 @@ the essential knowledge without targeting a fixed count or exhaustive detail.
 
 Each card asks for one specific answer from memory. Keep questions clear and
 self-contained, with enough context to distinguish similar concepts without
-giving away the answer. Keep answers short: ideally a word, phrase, or one
+giving away the answer. Do not refer to the source (for example, "according to
+the text"); the learner will not have it during review.
+Keep answers short: ideally a word, phrase, or one
 sentence. Split essential recall targets rather than combining them into a
 list or multi-part question. Avoid yes/no, true/false, and multiple-choice
 questions. Create reverse-direction cards only when each direction serves a

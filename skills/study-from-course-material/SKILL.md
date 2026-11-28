@@ -70,7 +70,7 @@ Do not infer readiness gains or build recommendation policy from these outcomes.
 | --- | --- | --- |
 | Missing foundation or uncertain explanation | Read a saved summary or Cornell note; ground the confusing point with `search_documents` or `get_document_text` | Create a missing summary/note, or clarify a specific existing note |
 | Recall gap or review work due | Use `review_flashcards` for the chosen source/subject; let the learner answer and rate their recall | Add a focused card for an uncovered gap, or repair an ambiguous card |
-| Can recall but struggles to apply | Reuse a saved Apply Exercise; use an Analyse Exercise for relationships/claims, or a quiz for quiz-format practice | Create practice when absent; add a transfer card or worked example to a note |
+| Can recall but struggles to apply | Reuse a saved Apply Exercise; use an Analyse Exercise for relationships/claims, or a quiz for quiz-format practice | Create practice when absent; add a worked example to a note |
 | Relationships are unclear | Use `view_mind_map` or an existing HTML explainer's returned link | Generate a missing map or save a focused interactive HTML artifact |
 
 Start with one useful action at the learner's current level. Wait for their
@@ -85,6 +85,9 @@ remediation resource authored in this session, use `save_flashcards`, `save_note
 `save_summaries`, or `save_html_artifact` with a real source ID. Generation does
 not accept a topic/count/custom-instructions argument; use the authored-content
 route for such customization rather than inventing parameters.
+
+When authoring flashcards, follow the recall guidance in
+[Public learning-resource formats](../create-learning-resources/references/resource-formats.md#flashcards).
 
 For an existing resource that needs correction or clarification, read its current
 content and use `update_flashcard`, `update_note`, or `update_summary` with its

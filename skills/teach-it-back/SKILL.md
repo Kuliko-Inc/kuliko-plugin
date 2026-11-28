@@ -101,8 +101,10 @@ creating a generic set after every answer:
   was ambiguous or an answer needs correction, read the current resource and
   use `update_flashcard` with its returned ID. Rephrase the prompt to test the
   concept clearly; never rewrite a correct answer to match a misconception.
-- If the collection lacks that concept/application, author a focused question
-  and concise answer and use `save_flashcards` with the real source ID.
+- If the collection lacks that concept, author a focused recall question and
+  concise answer following
+  [Public learning-resource formats](../create-learning-resources/references/resource-formats.md#flashcards),
+  and use `save_flashcards` with the real source ID.
 - Use `update_note` to clarify a Cornell note or add a helpful learner-chosen
   example, or `save_notes` when a new coherent topic needs its own note. Notes
   contain `title`, `cues`, `notes`, and `summary`. Preserve unrelated points when
