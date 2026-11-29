@@ -11,10 +11,11 @@ resource saves, quiz grading, or `get_job_status`.
 Reuse suitable saved practice with `list_exercises`, then `get_exercise`.
 Resolve the subject and document titles/IDs with `list_subjects` and
 `list_documents`. For new generation, obtain the learner's explicit `subject_id`
-and complete `source_ids` selection: 1–10 unique owned documents in that subject
-or its descendant folders, with a backend-validated aggregate limit of 160,000
-UTF-8 source bytes. A clearly stated selection in the conversation counts;
-never silently select one document, omit a rejected document, or truncate text.
+and a `source_ids` array containing exactly one owned document in that subject
+or its descendant folders, with a backend-validated limit of 160,000 UTF-8
+source bytes. A clearly stated selection in the conversation counts. If multiple
+documents were requested, ask the learner to choose one; never silently choose
+for them, omit a rejected document, or truncate text.
 Show the selected-document summary. Empty, foreign, wrong-subject, and over-limit
 selections need correction, not partial generation.
 
@@ -73,8 +74,8 @@ lists required and optional inputs; consult discovery for current types/limits.
 ## Generate, attempt, assess, then reflect
 
 1. Call `generate_exercise` within the requested saving scope. Retain a stable
-   idempotency key and the full payload for identical network retries; reordered
-   or duplicate source IDs are backend-canonicalized replays, not new charges.
+   idempotency key and the full payload for identical network retries. Empty or
+   multi-entry source arrays, including duplicate IDs, are invalid.
    Poll the returned generation ID with `get_exercise_generation` every few
    seconds while `pending` or `processing`. Stop on `complete` or `unavailable`;
    report unknown states honestly. Read the returned exercise ID on completion.
@@ -117,6 +118,10 @@ lists required and optional inputs; consult discovery for current types/limits.
    revision. A revised answer is a new, explicit practice submission with a new
    key; an identical retry of an uncertain request retains its original key.
    Even A → B → A submissions are distinct operations, not old-key replays.
+
+Existing multi-document exercises remain available for practice. Preserve their
+complete source identities and citations; the one-document limit applies only
+to new generation.
 
 ## Evidence has a scope
 

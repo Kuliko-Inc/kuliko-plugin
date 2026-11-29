@@ -14,9 +14,10 @@ or altered.
 - API: `be0711f996e456c7614f2cd25530589359f8125c`.
   Evidence: `src/api_types/exercises.rs`, `src/libs/exercises/generation.rs`,
   `src/libs/exercises/language.rs`, and `docs/exercises/api-contract.md`.
-  New generation permits 1–10 unique documents including descendant folders,
-  not the issue's older 20-document/root-only contract. The internal allowance
-  for older persisted contexts does not raise the new-request limit.
+  That historical contract allowed multiple documents and descendant folders.
+  KUL-665 now requires exactly one document for new generation, including
+  descendant folders. The internal allowance for older persisted contexts does
+  not raise the new-request limit.
 
 Package version is 0.3.0 across all three manifests. MCP endpoints, plugin
 identity, and default prompts are unchanged. The package adds no local grader,
@@ -65,9 +66,10 @@ and an enabled isolated API; never substitute the regular connection.
 
 | Scenario | Required observation |
 | --- | --- |
-| Apply singleton and Analyse multi-document creation | Explicit subject/selection; root plus descendant document summaries and citations; one coherent variable-part problem |
+| Apply and Analyse one-document creation (KUL-665) | Explicit subject and exactly one selected document, including descendant folders; source summary and citations preserved; one coherent variable-part problem |
+| Existing multi-document exercise practice | Historical creation scenario was planned but not verified live here. Existing resources still open and preserve complete source identities and citations; do not create new multi-document exercises |
 | English, French, Japanese, Arabic | Canonical languages, long/non-Latin/RTL prompt and public labels; exact answer whitespace and Unicode survive save/submission |
-| Creation bounds and replay | Two objectives accepted, three rejected; empty/foreign/wrong-subject/over-limit selections and obsolete fields rejected without dropping sources; reordered/duplicate replay creates no extra charge |
+| Creation bounds and replay | Two objectives accepted, three rejected; empty/foreign/wrong-subject/over-limit selections and obsolete fields rejected without dropping sources; multi-entry arrays including duplicates are rejected; identical valid one-document retries retain the same payload/key and create no extra charge |
 | Independent attempt and feedback | Explicit submission; backend qualitative outcomes, quotes and selected next step joined by public criterion ID/label, with independent question-part associations |
 | Reveal and revision | No automatic reveal or criterion labels before results; explicit hint/worked-answer provenance; later revision is practice-only; prior attempt snapshot remains immutable |
 | Unavailable assessment and disabled worker | Unknown outcome; same saved attempt retried, never new submission; backend retry/503 limits preserved |
