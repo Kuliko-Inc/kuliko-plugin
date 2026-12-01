@@ -99,16 +99,36 @@ creating calendar events.
 
 ## Package layout
 
-- `skills/`: shared workflows and supporting resource-format guidance.
+- `skills/`: shared workflows and supporting resource-format guidance, exported
+  from kuliko-connect (see [Skill source](#skill-source)).
 - `plugin.json` and `mcp.json`: portable plugin identity and MCP configuration.
 - `.claude-plugin/plugin.json` and `.mcp.json`: Claude compatibility configuration.
 - `.codex-plugin/plugin.json`: OpenAI compatibility metadata.
-- `assets/icon.png`: Kuliko icon used by the Claude plugin listing.
+- The Kuliko listing icon, referenced only from the Claude manifest's `icon` field.
 - `skills/*/agents/openai.yaml`: OpenAI skill metadata and MCP dependencies.
 
 Keep plugin identities, versions, and endpoint declarations consistent when
 editing the platform manifests. Public files describe learning workflows and
 tool usage. Resource generation and readiness calculation run in Kuliko's service.
+
+## Skill source
+
+The skills are authored in
+[kuliko-connect](https://github.com/Kuliko-Inc/kuliko-connect) under
+`assets/mcp-skills/`, which also serves them over MCP. `skills/` in this
+repository is a byte-for-byte export of that directory, so do not edit it here:
+the next export overwrites local changes. Propose skill changes in
+kuliko-connect, then refresh this package from a kuliko-connect checkout:
+
+```sh
+uv run python scripts/build_mcp_skills.py --export /path/to/kuliko-plugin
+```
+
+The export validates the skills and replaces `skills/` only. This repository
+still owns the plugin manifests, MCP configuration, icon, this README, and the
+release version; bump the version in all three manifests when a refreshed
+export is released. Installed copies of the plugin are unaffected until a new
+version is published.
 
 ## Package validation
 
